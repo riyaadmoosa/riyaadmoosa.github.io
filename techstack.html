@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tech Stack</title>
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --text-color: #212529;
+            --accent-color: #3182C5;
+            --muted-color: #6c757d;
+            --border-color: #e9ecef;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+        }
+
+        nav a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .project-detail {
+            margin-bottom: 5rem;
+            padding-top: 2rem;
+        }
+
+        h1 {
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .project-detail p {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .project-detail h2 + p {
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: var(--border-color);
+            color: var(--text-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.4rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted-color);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Code formatting */
+
+        pre {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0 1.5rem;
+        }
+
+        pre code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        code {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.3rem;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+            font-size: 0.9em;
+        }
+
+        /* 3D Tech Stack Globe & Summary Styling */
+        .tech-stack-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .scene {
+            width: 340px;
+            height: 340px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .scene:active {
+            cursor: grabbing;
+        }
+
+        .globe {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .globe img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 76px;
+            height: 76px;
+            margin-top: -38px;
+            margin-left: -38px;
+            object-fit: contain;
+            background-color: var(--bg-color);
+            padding: 6px;
+            box-sizing: border-box;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            will-change: transform, opacity;
+            pointer-events: auto;
+            -webkit-user-drag: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .globe img:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .stack-summary {
+            margin-top: 2rem;
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .stack-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stack-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .stack-category {
+            font-weight: 700;
+            color: var(--text-color);
+            min-width: 160px;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stack-items {
+            color: var(--muted-color);
+        }
+
+        @media (max-width: 540px) {
+            .stack-row {
+                flex-direction: column;
+                gap: 0.15rem;
+            }
+            .stack-category {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">&larr; Back to Home</a>
+    </nav>
+
+    <main>
+
+        <article class="project-detail" id="tech-stack">
+            <h1>Tech Stack</h1>
+
+            <div class="tech-stack-container">
+                <div class="scene" id="scene">
+                    <div class="globe" id="globe"></div>
+                </div>
+
+                <div class="stack-summary">
+                    <div class="stack-row">
+                        <span class="stack-category">OS</span>
+                        <span class="stack-items">Debian, Ubuntu, CentOS 7, Windows Server 2022</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Virtualisation</span>
+                        <span class="stack-items">VMware ESXi 8, Linode</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Cloud Platform</span>
+                        <span class="stack-items">Google Workspace</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Storage</span>
+                        <span class="stack-items">QNAP, SharePoint</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Monitoring</span>
+                        <span class="stack-items">Zabbix</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Firewalls</span>
+                        <span class="stack-items">UFW with Fail2ban, Firewalld, Iptables</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Web &amp; Databases</span>
+                        <span class="stack-items">Bash, Apache, MySQL, phpMyAdmin, Postfix</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">PABX</span>
+                        <span class="stack-items">FreePBX</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Tools</span>
+                        <span class="stack-items">cPanel, Syncovery</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Other</span>
+                        <span class="stack-items">CrowdStrike, Tanium, Elevio, ServiceNow</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Ticketing Systems</span>
+                        <span class="stack-items">MantisHub, Jira</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-category">Remote Support</span>
+                        <span class="stack-items">AnyDesk, TeamViewer</span>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Riyaad Moosa Powered by GitHub Pages.</p>
+    </footer>
+
+    <script>
+        const scene = document.getElementById('scene');
+        const globe = document.getElementById('globe');
+        const radius = 112;
+
+        const imageUrls = [
+            'images/Debian.png',
+            'images/Ubuntu.png',
+            'images/CentOs7.png',
+            'images/Server2022.png',
+            'images/ESX8i.jpg',
+            'images/Linode.png',
+            'images/GWLogo.png',
+            'images/QnapLogo.png',
+            'images/Bash.png',
+            'images/Mysql.png',
+            'images/ApacheLogo.png',
+            'images/Zabbix.png',
+            'images/Freepbx.png',
+            'images/PostfixLogo.gif',
+            'images/cPanelLogo.png',
+            'images/Sharepoint.png',
+            'images/Syncovery.png',
+            'images/Crowdstrike.png',
+            'images/SnowLogo.png',
+            'images/Tanium.png',
+            'images/elevio_logo-full.png',
+            'images/PhpMyAdmin_logo.png',
+            'images/MantisHub.png',
+            'images/JiraLogo.png',
+            'images/AnyDeskLogo.png',
+            'images/TeamviewerLogo.jpeg'
+        ];
+
+        const total = imageUrls.length;
+        const goldenRatio = (1 + Math.sqrt(5)) / 2;
+        const items = [];
+
+        imageUrls.forEach((url, i) => {
+            const img = document.createElement('img');
+            img.src = url;
+
+            const fileName = url.split('/').pop().split('.').slice(0, -1).join('.');
+            img.alt = fileName;
+            img.title = fileName;
+
+            const theta = (2 * Math.PI * i) / goldenRatio;
+            const phi = Math.acos(1 - (2 * (i + 0.5)) / total);
+
+            const x = radius * Math.sin(phi) * Math.cos(theta);
+            const y = radius * Math.cos(phi);
+            const z = radius * Math.sin(phi) * Math.sin(theta);
+
+            globe.appendChild(img);
+            items.push({ img, x, y, z });
+        });
+
+        let isDragging = false;
+        let isHovered = false;
+        let prevX = 0;
+        let prevY = 0;
+        let velX = 0;
+        let velY = 0;
+        let time = 0;
+
+        scene.addEventListener('mouseenter', () => { isHovered = true; });
+        scene.addEventListener('mouseleave', () => { isHovered = false; });
+
+        scene.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            prevX = e.clientX;
+            prevY = e.clientY;
+            velX = 0;
+            velY = 0;
+            scene.setPointerCapture(e.pointerId);
+        });
+
+        scene.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - prevX;
+            const dy = e.clientY - prevY;
+            prevX = e.clientX;
+            prevY = e.clientY;
+
+            velY = dx * 0.007;
+            velX = -dy * 0.007;
+        });
+
+        const endDrag = (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (e.pointerId) scene.releasePointerCapture(e.pointerId);
+        };
+
+        scene.addEventListener('pointerup', endDrag);
+        scene.addEventListener('pointercancel', endDrag);
+
+        function rotatePoints(angleX, angleY) {
+            const cosX = Math.cos(angleX);
+            const sinX = Math.sin(angleX);
+            const cosY = Math.cos(angleY);
+            const sinY = Math.sin(angleY);
+
+            items.forEach(item => {
+                const x1 = item.x * cosY - item.z * sinY;
+                const z1 = item.z * cosY + item.x * sinY;
+
+                const y2 = item.y * cosX - z1 * sinX;
+                const z2 = z1 * cosX + item.y * sinX;
+
+                item.x = x1;
+                item.y = y2;
+                item.z = z2;
+
+                const perspective = 450;
+                const scale = perspective / (perspective - z2);
+                const alpha = Math.max(0.18, (z2 + radius) / (2 * radius) * 0.85 + 0.15);
+
+                item.img.style.transform = `translate3d(${x1}px, ${y2}px, 0) scale(${scale.toFixed(3)})`;
+                item.img.style.zIndex = Math.round(z2 + radius);
+                item.img.style.opacity = alpha.toFixed(2);
+            });
+        }
+
+        function animate() {
+            let stepX = 0;
+            let stepY = 0;
+
+            if (isDragging) {
+                stepX = velX;
+                stepY = velY;
+            } else if (Math.abs(velX) > 0.0005 || Math.abs(velY) > 0.0005) {
+                stepX = velX;
+                stepY = velY;
+                velX *= 0.95;
+                velY *= 0.95;
+            } else if (!isHovered) {
+                time += 0.008;
+                stepX = Math.sin(time * 0.7) * 0.006;
+                stepY = Math.cos(time * 0.45) * 0.008;
+            }
+
+            rotatePoints(stepX, stepY);
+            requestAnimationFrame(animate);
+        }
+
+        rotatePoints(0, 0);
+        animate();
+    </script>
+
+</body>
+
+</html>
